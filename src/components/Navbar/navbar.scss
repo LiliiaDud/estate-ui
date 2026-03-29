@@ -1,0 +1,110 @@
+@import "@/styles/responsive.scss";
+
+nav {
+  height: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  a {
+    transition: all 0.4s ease;
+
+    @include sm {
+      display: none;
+    }
+
+    &:hover {
+      scale: 1.05;
+    }
+  }
+}
+
+.left {
+  flex: 3;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+
+  .logo {
+    font-weight: 500;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    color: #384cfe;
+    gap: 6px;
+  }
+  img {
+    width: 30px;
+  }
+
+  span {
+    @include md {
+      display: none;
+    }
+
+    @include sm {
+      display: initial;
+    }
+  }
+}
+
+.right {
+  height: 100%;
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background-color: bisque;
+
+  @include md {
+    background-color: transparent;
+  }
+
+  a {
+    padding: 12px 24px;
+    margin: 20px;
+  }
+
+  .register {
+  }
+
+  .menuIcon {
+    display: none;
+    z-index: 999;
+
+    svg {
+      cursor: pointer;
+    }
+
+    @include sm {
+      display: inline;
+    }
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(209, 176, 176);
+
+    font-size: 24px;
+    color: white;
+    height: 100vh;
+    width: 50%;
+    top: 0;
+    right: -50%;
+    transition: right 0.5s ease;
+
+    &.active {
+      right: 0;
+    }
+
+    @include sm {
+      a {
+        display: initial;
+      }
+    }
+  }
+}
