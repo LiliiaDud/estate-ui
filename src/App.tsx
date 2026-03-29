@@ -1,7 +1,10 @@
+import Navbar from "./components/Navbar/Navbar";
+import "@/styles/layout.scss";
+
 function App() {
   return (
-    <div>
-      <a href="/">Hello</a>
+    <div className="layout">
+      <Navbar />
     </div>
   );
 }
